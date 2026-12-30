@@ -10,15 +10,15 @@
 @media(max-width:1000px){.menu{display:flex;padding:8px 12px}nav{display:none}nav.open{display:grid;position:absolute;top:100%;left:0;width:100%;background:#081932;padding:24px 5%}.grid{grid-template-columns:repeat(2,1fr)}.hero .row{gap:10px}.btn,button{padding:12px 14px}}
 @media(max-width:760px){.split,.grid{grid-template-columns:1fr;gap:18px}.hero .wrap,section,footer{padding:42px 0}.hero p{font-size:17px}.art{width:100%;margin:0 auto;max-width:440px}.logo{font-size:23px}.logo small{font-size:9px}header .btn{padding:8px;font-size:13px}header .wrap{gap:5px;min-height:65px}.tag{font-size:11px;letter-spacing:1px}.row{gap:10px}.hero .btn,.hero button{font-size:14px;padding:12px}.hero h1{font-size:clamp(37px,10vw,53px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none}}
-.cita{border-radius:50px;padding:13px 15px 13px 23px;gap:13px;font-size:17px;background:linear-gradient(110deg,#78fadd,#38e0cc);box-shadow:0 7px 26px #26ebc626}.cita span{border-radius:50%;background:#082445;color:white;width:34px;line-height:34px;font-size:21px}.cita:hover span{transform:translateX(3px)}.cita:focus-visible{outline:3px solid white;outline-offset:5px}@media(max-width:520px){.cita{width:100%}}</style>
+.cita{border-radius:50px;padding:13px 15px 13px 23px;gap:13px;font-size:17px;background:linear-gradient(110deg,#78fadd,#38e0cc);box-shadow:0 7px 26px #26ebc626}.cita span{border-radius:50%;background:#082445;color:white;width:34px;line-height:34px;font-size:21px}.cita:hover span{transform:translateX(3px)}.cita:focus-visible{outline:3px solid white;outline-offset:5px}@media(max-width:520px){.cita{width:100%}}.quoteGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.quoteGrid>*{min-width:0;padding:clamp(18px,3vw,32px);border-radius:20px;background:white}.quoteGrid .summary{background:#0c2344;color:white}.summary .row{margin:12px 0}.summary small{color:#cee0fc;display:block}.summary .btn,.summary .outline,#addQuote button{width:100%;margin-top:15px}.summary .outline{padding:7px;font-size:14px}.summary .total{border-top:1px solid #ffffff44;padding-top:15px;color:#54efcf;font-size:21px}.lineItem{display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid #ffffff30;padding:12px 0}.lineItem button{padding:5px 10px;background:#ffffff18;font-size:14px}#rate{color:#136458}#rate small{display:block}.summary [hidden]{display:none}#lines{margin:18px 0}.quoteGrid select{white-space:normal} @media(max-width:850px){.quoteGrid{grid-template-columns:1fr}}@media(min-width:1001px) and (max-width:1130px){nav{gap:10px;font-size:14px}}</style>
 <body id="inicio">
 <header><div class="wrap row between"><a href="#inicio" class="logo"><svg width="33" height="35" viewBox="0 0 34 36" fill="none" stroke="#54efcf" stroke-width="6"><path d="M31 4H10Q0 4 7 14L25 22Q34 32 22 32H2"/><path stroke="#659aff" d="M19 10L32 16M2 20L15 26"/></svg>SIA <small>Servicios<br>TIC</small></a>
-<nav id="nav"><a href="#servicios">Servicios</a><a href="#cursos">Capacitaciones</a><a href="#planes">Planes</a><a href="#diagnostico">Diagnóstico</a><a href="#perfil">Nosotros</a><a href="#contacto">Contacto</a></nav>
+<nav id="nav"><a href="#servicios">Servicios</a><a href="#cursos">Capacitaciones</a><a href="#planes">Planes</a><a href="#diagnostico">Diagnóstico</a><a href="#perfil">Nosotros</a><a href="#cotizador" style="color:#54efcf">Cotizador</a><a href="#contacto">Contacto</a></nav>
 <a class="btn mint" target="_blank" rel="noopener" href="https://wa.me/573127992702?text=Hola%20SIA%2C%20quisiera%20información."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17A10 10 0 1 1 8 21L2 22Z"/><path d="M8 6Q5 12 16 17L18 14L15 13L14 14Q10 12 10 10L11 9Z" fill="currentColor"/></svg>WhatsApp</a><button class="menu outline" aria-label="Menú" aria-expanded="false" onclick="this.setAttribute('aria-expanded',nav.classList.toggle('open'))">☰</button></div></header>
 <main><div class="hero"><div class="wrap split"><div><div class="tag">● &nbsp; Armenia, Quindío &nbsp; / &nbsp; Remoto en Colombia</div>
 <h1>Soporte técnico y <em>formación TIC</em></h1>
 <p>Resolvemos fallas de tu computador y te enseñamos a usar Excel, Microsoft 365 e inteligencia artificial en tu trabajo diario.</p>
-<div class="row"><button class="mint" onclick="helpDesk()">Solicitar soporte ↗</button><a class="btn outline" href="#cursos">Ver cursos ↓</a></div></div>
+<div class="row"><button class="mint" onclick="helpDesk()">Solicitar soporte ↗</button><a class="btn outline" href="#cursos">Ver cursos ↓</a><a href="#cotizador" style="color:#54efcf;font-weight:650">Cotizar →</a></div></div>
 <svg class="art" viewBox="0 0 600 465" aria-label="Portátil con herramientas de análisis y seguridad" role="img">
 <defs>
 <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#79bcff" opacity=".34"/></pattern>
@@ -41,7 +41,16 @@
 <section id="servicios" class="wrap"><div class="tag">Servicios</div><h2>¿Qué necesitas resolver?</h2><div class="grid" id="services"></div></section>
 <section class="soft" id="cursos"><div class="wrap"><div class="tag">Capacitaciones TIC</div><h2>Aprende con tareas de la vida real</h2><p>Sesiones virtuales individuales o para equipos. Consulta opciones presenciales en Armenia. Las horas son orientativas y se ajustan a tu nivel.</p><div class="row" id="filters"></div><div class="grid" id="catalog"></div><br><div class="row"><button id="more"></button><button class="link" onclick="quiz(1)">¿Qué curso me conviene? →</button></div></div></section>
 <section class="wrap" id="planes"><div class="tag">Planes y asistencia puntual</div><h2>Elige el acompañamiento que necesitas</h2><p>Pide una sesión puntual o consulta un plan mensual. Acordamos el alcance, los horarios y el valor antes de empezar. Licencias y repuestos se cotizan por separado.</p><div id="plans" class="grid four"></div></section>
-<section class="dark" id="diagnostico"><div class="wrap"><div class="tag">Diagnóstico gratuito</div><h2>Encuentra tu próximo paso</h2><div class="grid" id="tests"></div></div></section>
+<section id="cotizador" class="soft"><div class="wrap"><div class="tag">Cotizador automático · COP</div><h2>Calcula el costo de tus servicios</h2>
+<p>Combina servicios, cursos y planes. Verás el valor estimado antes de escribirnos.</p>
+<div class="quoteGrid"><form id="addQuote"><label>Categoría<select id="family"></select></label><label>Servicio<select id="product"></select></label>
+<div id="rate"></div><label><span id="unit"></span><input id="qty" type="number" required min="1" max="99" value="1"></label>
+<button>+ Agregar al cálculo</button></form>
+<div class="summary"><h3>Tu estimación</h3><div id="lines" aria-live="polite"></div>
+<div class="between row">Pago único <strong id="once"></strong></div><div class="between row">Mensualidad <strong id="month"></strong></div>
+<div class="row between total">Primer mes <strong id="total"></strong></div>
+<small>Incluye los pagos únicos y una mensualidad. Los valores «desde» son mínimos. Repuestos, licencias y desplazamientos se cotizan aparte. Confirmamos alcance y precio por WhatsApp antes de iniciar.</small>
+<a class="mint btn" id="sendQuote" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp ↗</a><button class="outline" id="clearQuote">Vaciar cálculo</button></div></div></div></section><section class="dark" id="diagnostico"><div class="wrap"><div class="tag">Diagnóstico gratuito</div><h2>Encuentra tu próximo paso</h2><div class="grid" id="tests"></div></div></section>
 <section class="wrap split" id="perfil"><div><div class="tag">Nosotros · SIA Servicios TIC</div><h2>¿Quién te acompaña?</h2><p>Soy instructor de tecnologías de la información en Armenia, Quindío. Mi experiencia abarca mantenimiento de computadores, redes de datos, administración de Windows Server, ofimática y seguridad de la información.</p><p>En una sesión de soporte te explico qué falló y cómo prevenirlo. En clase trabajamos con casos prácticos, desde organizar un inventario en Excel hasta gestionar usuarios y permisos en una red.</p><button onclick="request('Asesoría personalizada')">Consultar disponibilidad ↗</button></div>
 <div><div class="tag">Guías prácticas</div><br>
 <details open><summary>Cómo describir una falla</summary><p>Anota el mensaje exacto, cuándo apareció y qué estabas haciendo. Indica si afecta a un solo equipo. Oculta datos personales antes de compartir capturas.</p></details>
@@ -93,9 +102,9 @@ let ids=courses.map((c,i)=>i).filter(i=>g<0||courses[i][2]===g);
 $('catalog').innerHTML=ids.slice(0,expanded?ids.length:3).map(i=>{let [n,h,k,d]=courses[i];return '<article><div class="meta">'+groups[k]+' · '+h+' h</div><h3>'+n+'</h3><p>'+d+'</p><button onclick="course('+i+')">Ver curso →</button></article>'}).join('');
 $('more').style.display=ids.length>3?'flex':'none';$('more').textContent=expanded?'Ver menos':'Ver los '+ids.length+' cursos'}
 $('more').onclick=()=>{expanded=!expanded;catalog(group);if(!expanded)location.href='#cursos'};catalog(-1);
-function course(i){let [n,h,k,d,l=0]=courses[i];show(n,'<b>'+h+' horas sugeridas · '+['Inicial','Intermedio','Avanzado'][l]+'</b><p>'+d+'</p><p>Incluye demostración, ejercicio guiado y práctica con retroalimentación.</p><p>Necesitas '+(i===10?'un celular':i===12?'un equipo apto para virtualización y conocimientos de redes': 'un computador con conexión a internet'+(l?' y experiencia previa en '+(k===0?'Excel':'seguridad informática'):''))+'.</p><button onclick="request(courses['+i+'][0],1)">Consultar inscripción</button>')}
+function course(i){let [n,h,k,d,l=0]=courses[i];show(n,'<b>'+h+' horas sugeridas · '+['Inicial','Intermedio','Avanzado'][l]+'</b><p>'+d+'</p><p>Incluye demostración, ejercicio guiado y práctica con retroalimentación.</p><p>Necesitas '+(i===10?'un celular':i===12?'un equipo apto para virtualización y conocimientos de redes': 'un computador con conexión a internet'+(l?' y experiencia previa en '+(k===0?'Excel':'seguridad informática'):''))+'.</p><button onclick="request(courses['+i+'][0],1)">Consultar inscripción</button><br><button class="link" onclick="modal.close();quoteAt(5,'+i+')">Cotizar curso individual →</button>')}
 const plans=['Hogar Digital','Oficina al Día','Pyme Segura','Empresa Integral'];
-$('plans').innerHTML=plans.map((n,i)=>'<article><div class="meta">'+['Hogares','Independientes','Pequeñas empresas','Equipos de trabajo'][i]+'</div><h3>'+n+'</h3><p>'+['Soporte remoto, optimización y revisión de seguridad.','Incluye Hogar Digital, asistencia con impresoras y revisión de respaldos.','Incluye Oficina al Día, Microsoft 365, gestión de copias e informe mensual.','Incluye Pyme Segura, capacitaciones para el personal y atención prioritaria.'][i]+'</p><button onclick="request(plans['+i+'],2)">Pedir cotización →</button></article>').join('');
+$('plans').innerHTML=plans.map((n,i)=>'<article><div class="meta">'+['Hogares','Independientes','Pequeñas empresas','Equipos de trabajo'][i]+'</div><h3>'+n+'</h3><p>'+['Soporte remoto, optimización y revisión de seguridad.','Incluye Hogar Digital, asistencia con impresoras y revisión de respaldos.','Incluye Oficina al Día, Microsoft 365, gestión de copias e informe mensual.','Incluye Pyme Segura, capacitaciones para el personal y atención prioritaria.'][i]+'</p><button onclick="quoteAt(8,'+i+')">Cotizar plan →</button></article>').join('');
 $('tests').innerHTML=[['Revisa tu equipo','Selecciona el síntoma y consulta una primera recomendación.','helpDesk()','Revisar equipo'],['Evalúa tus habilidades','Identifica qué puedes practicar y encuentra un curso.','quiz(1)','Elegir curso'],['Revisa tu seguridad','Comprueba ocho medidas de protección y prioriza las pendientes.','quiz(0)','Iniciar revisión']].map(card).join('');
 
 const issues=['Computador lento','Sin conexión a internet','Impresora sin respuesta','Error de correo','Posible virus','El equipo no enciende','Instalación de software','Otro problema'];
@@ -113,4 +122,82 @@ show(skill?'Competencias digitales':'Seguridad digital','<p>Marca lo que ya hace
 $('result').onclick=()=>{let missing=qs.map((q,i)=>i).filter(i=>!box.querySelectorAll('input')[i].checked),count=qs.length-missing.length,i=[9,0,3,7,1,2][missing[0]]??4;
 show(skill?'Tu ruta de aprendizaje':'Medidas implementadas','<h3>'+count+' de '+qs.length+' · '+Math.round(count*100/qs.length)+'%</h3>'+(skill?'<p>Según tu autoevaluación, te sugerimos '+courses[i][0]+'. '+courses[i][3]+'</p><button onclick="course('+i+')">Ver curso</button>':'<p>Este porcentaje mide la lista completada. No determina el riesgo real.</p>'+(missing.length?'<b>Primeras acciones</b><ul>'+missing.slice(0,3).map(j=>'<li>'+['Usa claves únicas.','Activa el segundo factor.','Aplica las actualizaciones.','Revisa el antivirus.','Separa los respaldos.','Prueba una restauración.','Comprueba el destino de los enlaces.','Cambia la clave inicial del router.'][j]+'</li>').join('')+'</ul>':'<p>Revisa estos controles periódicamente.</p>')+'<button onclick="request(\'Revisión de seguridad ('+count+'/8 medidas)\')">Consultar revisión</button>')+'<br><button class="link" onclick="quiz('+skill+')">Repetir evaluación</button>')}}
 function privacy(){show('Privacidad y datos personales','<p>SIA Servicios TIC, Armenia, Quindío, utiliza los datos de contacto y detalles que envíes para atender solicitudes, coordinar citas y preparar cotizaciones.</p><p>Esta página no guarda tus respuestas en una base de datos. Al continuar a WhatsApp, los campos del mensaje se incluyen en el enlace que recibe ese servicio y pueden quedar en el historial. WhatsApp y GitHub Pages aplican sus propias políticas de privacidad.</p><p>Para consultar, corregir o solicitar la eliminación de tu información, comunícate al <a class="link" href="tel:+573127992702">312 799 2702</a>.</p>')}
+
+// Tarifas en miles de pesos. El último campo indica un precio mínimo.
+const fees={
+'Soporte remoto':[
+['Soporte express · hasta 30 min',30],['Soporte técnico · hasta 1 h',50],['Optimización de Windows',55],['Eliminación de malware',65],['Instalación de programas',30],['Instalación de Office',40],['Configuración de correo',35],['Configuración de impresora',35],['Configuración de OneDrive',45],['Errores de Windows',50,1],['Copias de seguridad',60,1],['Asistencia a adultos mayores · 1 h',40]],
+'Mantenimiento en Armenia':[['Diagnóstico físico independiente',30],['Mantenimiento de escritorio',70],['Mantenimiento de portátil',85],['Mantenimiento gamer',120],['Cambio de pasta térmica',45],['Formateo sin respaldo',70],['Formateo con respaldo hasta 100 GB',100],['Formateo y mantenimiento',140],['Instalación de RAM',30],['Instalación de SSD',40],['Clonación a SSD',80],['SSD con sistema operativo · instalación',100],['Recuperación lógica de archivos',100,1]],
+'Redes y conectividad':[['Router Wi-Fi',60],['Repetidor',50],['Diagnóstico de conectividad',50],['Impresora en red',50],['Carpetas compartidas',60],['Red de hasta 5 equipos',180],['Cobertura Wi-Fi',100,1],['Configuración de Windows Server',350,1],['Active Directory',350,1],['DNS y DHCP',200,1],['Implementación de servidor',650,1]],
+'Seguridad digital':[['Asesoría · 1 h',60],['Autenticación en dos pasos',35],['Protección de cuentas',50],['Revisión de seguridad',70],['Antivirus y firewall',50],['Prevención de fraudes',60],['Diagnóstico para pymes',300,1],['Inventario de activos',350,1],['Matriz básica de riesgos',500,1],['Fundamentos ISO 27001 · 1 h',120]],
+'Clases por hora':courses.map(([n],i)=>[n,[40,60,65,50,65,40,40,50,40,35,35,55,65,55,80][i]]).concat([['Windows Server',80]]),
+'Curso individual completo':courses.map(([n,h],i)=>[n+' · '+h+' h',[350,400,450,850,1650,350,280,500,280,600,360,750,1600,550,800][i]]),
+'Curso grupal virtual':courses.map(([n,h],i)=>[n+' · '+h+' h',[120,120,120,220,350,100,90,150,90,200,130,220,350,150,200][i]]),
+'Taller empresarial · hasta 10 personas':[['Prevención de fraudes · 2 h',250],['Introducción a la IA · 2 h',280],['Productividad con IA · 4 h',500],['Excel para oficinas · 4 h',450],['Seguridad de la información · 4 h',500],['Microsoft 365 · 4 h',480],['IA aplicada al trabajo · 8 h',900],['Excel empresarial · 10 h',1100],['Mesa de servicio · 12 h',1300]],
+'Plan mensual':plans.map((n,i)=>[n,[39.9,149.9,299.9,549.9][i]])
+};
+fees['Clases por hora'][12][0]='Redes de datos';
+const families=Object.keys(fees),family=$('family'),product=$('product'),qty=$('qty'),basket=new Map();
+const money=n=>String.fromCharCode(36)+n.toLocaleString("es-CO");
+function entry(f,p,q){
+const [name,k,min]=fees[families[f]][p],price=Math.round(k*1000);
+return {name,price,min,q,f,p,sum:price*q,monthly:f===8,unit:['caso(s)','equipo(s)','servicio(s)','servicio(s)','hora(s)','curso(s)','persona(s)','taller(es)','plan(es)'][f]}}
+function optionsFor(el,values){el.replaceChildren(...values.map((v,i)=>new Option(v,i)))}
+optionsFor(family,families);
+function pick(f=0,p=0){
+family.value=f;optionsFor(product,fees[families[f]].map(a=>a[0]));product.value=p;
+qty.min=f===6?6:1;qty.max=f===6?12:f===8?1:99;qty.value=qty.min;qty.readOnly=f===8;showRate()}
+function showRate(){
+const f=+family.value,p=+product.value,a=entry(f,p,1);
+$('unit').textContent=['Casos','Equipos','Servicios','Servicios','Horas','Cursos individuales','Participantes (6 a 12)','Talleres','Plan mensual'][f];
+$('rate').innerHTML='<b>'+(a.min?'Desde ':'')+money(a.price)+'</b> '+['por caso','por equipo','por servicio','por servicio','por hora','por curso','por participante','por taller','al mes'][f]+'<small>'+(
+f===8?['1 equipo · 1 hora','Hasta 4 equipos · 3 horas','Hasta 8 equipos · 6 horas','Hasta 12 equipos · 10 horas y 1 hora de capacitación'][p]+' al mes. Al agregarlo reemplazas el plan anterior.':f===6?'El cálculo corresponde al grupo completo.':f===1?'Si apruebas una reparación, no agregues el diagnóstico por separado.':'')+'</small>'}
+family.onchange=()=>pick(+family.value);product.onchange=showRate;
+function quoteAt(f,p){pick(f,p);location.hash='cotizador';$('cotizador').scrollIntoView();product.focus({preventScroll:true})}
+function summarize(items){let once=0,month=0,minimum=false,lines=[];
+for(const a of items){if(a.monthly)month+=a.sum;else once+=a.sum;if(a.min)minimum=true;
+lines.push(families[a.f]+' · '+a.name+' — '+a.q+' '+a.unit+' × '+money(a.price)+' = '+(a.min?'desde ':'')+money(a.sum))}
+return {once,month,minimum,lines}}
+function renderQuote(){
+const items=[...basket.values()],{once,month,minimum,lines}=summarize(items),prefix=minimum?'Desde ':'';
+$('lines').innerHTML=lines.map((s,i)=>'<div class="lineItem"><span>'+s+'</span><button aria-label="Quitar '+items[i].name+'" data-key="'+[...basket.keys()][i]+'">Quitar</button></div>').join('')||'Agrega un servicio para empezar.';
+$('once').textContent=prefix+money(once);$('month').textContent=money(month);$('total').textContent=prefix+money(once+month);
+$('sendQuote').hidden=$('clearQuote').hidden=!items.length;
+$('sendQuote').href='https://wa.me/573127992702?text='+encodeURIComponent(['Hola SIA, quisiera confirmar esta cotización en COP.',...lines,'Pago único: '+prefix+money(once),'Mensualidad: '+money(month),'Primer mes: '+prefix+money(once+month),'¿Me confirman precio y disponibilidad?'].join('\n'))}
+$('addQuote').onsubmit=e=>{e.preventDefault();let a=entry(+family.value,+product.value,+qty.value),key=a.monthly?'plan':a.f+'-'+a.p;
+let old=basket.get(key);if(old&&!a.monthly){let q=old.q+a.q;if(q>+qty.max){alert('La cantidad acumulada supera el máximo. Quita la línea y agrega la cantidad deseada.');return}a=entry(a.f,a.p,q)}
+basket.set(key,a);renderQuote();if(innerWidth<=850)$('lines').scrollIntoView({block:'center'})};
+$('lines').onclick=e=>{if(e.target.dataset.key){basket.delete(e.target.dataset.key);renderQuote()}};
+$('clearQuote').onclick=()=>{basket.clear();renderQuote()};pick();renderQuote();
+</script></body></html>+n.toLocaleString('es-CO');
+function entry(f,p,q){
+const [name,k,min]=fees[families[f]][p],price=Math.round(k*1000);
+return {name,price,min,q,f,p,sum:price*q,monthly:f===8,unit:['caso(s)','equipo(s)','servicio(s)','servicio(s)','hora(s)','curso(s)','persona(s)','taller(es)','plan(es)'][f]}}
+function optionsFor(el,values){el.replaceChildren(...values.map((v,i)=>new Option(v,i)))}
+optionsFor(family,families);
+function pick(f=0,p=0){
+family.value=f;optionsFor(product,fees[families[f]].map(a=>a[0]));product.value=p;
+qty.min=f===6?6:1;qty.max=f===6?12:f===8?1:99;qty.value=qty.min;qty.readOnly=f===8;showRate()}
+function showRate(){
+const f=+family.value,p=+product.value,a=entry(f,p,1);
+$('unit').textContent=['Casos','Equipos','Servicios','Servicios','Horas','Cursos individuales','Participantes (6 a 12)','Talleres','Plan mensual'][f];
+$('rate').innerHTML='<b>'+(a.min?'Desde ':'')+money(a.price)+'</b> '+['por caso','por equipo','por servicio','por servicio','por hora','por curso','por participante','por taller','al mes'][f]+'<small>'+(
+f===8?['1 equipo · 1 hora','Hasta 4 equipos · 3 horas','Hasta 8 equipos · 6 horas','Hasta 12 equipos · 10 horas y 1 hora de capacitación'][p]+' al mes. Al agregarlo reemplazas el plan anterior.':f===6?'El cálculo corresponde al grupo completo.':f===1?'Si apruebas una reparación, no agregues el diagnóstico por separado.':'')+'</small>'}
+family.onchange=()=>pick(+family.value);product.onchange=showRate;
+function quoteAt(f,p){pick(f,p);location.hash='cotizador';$('cotizador').scrollIntoView();product.focus({preventScroll:true})}
+function summarize(items){let once=0,month=0,minimum=false,lines=[];
+for(const a of items){if(a.monthly)month+=a.sum;else once+=a.sum;if(a.min)minimum=true;
+lines.push(families[a.f]+' · '+a.name+' — '+a.q+' '+a.unit+' × '+money(a.price)+' = '+(a.min?'desde ':'')+money(a.sum))}
+return {once,month,minimum,lines}}
+function renderQuote(){
+const items=[...basket.values()],{once,month,minimum,lines}=summarize(items),prefix=minimum?'Desde ':'';
+$('lines').innerHTML=lines.map((s,i)=>'<div class="lineItem"><span>'+s+'</span><button aria-label="Quitar '+items[i].name+'" data-key="'+[...basket.keys()][i]+'">Quitar</button></div>').join('')||'Agrega un servicio para empezar.';
+$('once').textContent=prefix+money(once);$('month').textContent=money(month);$('total').textContent=prefix+money(once+month);
+$('sendQuote').hidden=$('clearQuote').hidden=!items.length;
+$('sendQuote').href='https://wa.me/573127992702?text='+encodeURIComponent(['Hola SIA, quisiera confirmar esta cotización en COP.',...lines,'Pago único: '+prefix+money(once),'Mensualidad: '+money(month),'Primer mes: '+prefix+money(once+month),'¿Me confirman precio y disponibilidad?'].join('\n'))}
+$('addQuote').onsubmit=e=>{e.preventDefault();let a=entry(+family.value,+product.value,+qty.value),key=a.monthly?'plan':a.f+'-'+a.p;
+let old=basket.get(key);if(old&&!a.monthly){let q=old.q+a.q;if(q>+qty.max){alert('La cantidad acumulada supera el máximo. Quita la línea y agrega la cantidad deseada.');return}a=entry(a.f,a.p,q)}
+basket.set(key,a);renderQuote();if(innerWidth<=850)$('lines').scrollIntoView({block:'center'})};
+$('lines').onclick=e=>{if(e.target.dataset.key){basket.delete(e.target.dataset.key);renderQuote()}};
+$('clearQuote').onclick=()=>{basket.clear();renderQuote()};pick();renderQuote();
 </script></body></html>
