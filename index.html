@@ -10,7 +10,11 @@
 @media(max-width:1000px){.menu{display:flex;padding:8px 12px}nav{display:none}nav.open{display:grid;position:absolute;top:100%;left:0;width:100%;background:#081932;padding:24px 5%}.grid{grid-template-columns:repeat(2,1fr)}.hero .row{gap:10px}.btn,button{padding:12px 14px}}
 @media(max-width:760px){.split,.grid{grid-template-columns:1fr;gap:18px}.hero .wrap,section,footer{padding:42px 0}.hero p{font-size:17px}.art{width:100%;margin:0 auto;max-width:440px}.logo{font-size:23px}.logo small{font-size:9px}header .btn{padding:8px;font-size:13px}header .wrap{gap:5px;min-height:65px}.tag{font-size:11px;letter-spacing:1px}.row{gap:10px}.hero .btn,.hero button{font-size:14px;padding:12px}.hero h1{font-size:clamp(37px,10vw,53px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none}}
-.cita{border-radius:50px;padding:13px 15px 13px 23px;gap:13px;font-size:17px;background:linear-gradient(110deg,#78fadd,#38e0cc);box-shadow:0 7px 26px #26ebc626}.cita span{border-radius:50%;background:#082445;color:white;width:34px;line-height:34px;font-size:21px}.cita:hover span{transform:translateX(3px)}.cita:focus-visible{outline:3px solid white;outline-offset:5px}@media(max-width:520px){.cita{width:100%}}.quoteGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.quoteGrid>*{min-width:0;padding:clamp(18px,3vw,32px);border-radius:20px;background:white}.quoteGrid .summary{background:#0c2344;color:white}.summary .row{margin:12px 0}.summary small{color:#cee0fc;display:block}.summary .btn,.summary .outline,#addQuote button{width:100%;margin-top:15px}.summary .outline{padding:7px;font-size:14px}.summary .total{border-top:1px solid #ffffff44;padding-top:15px;color:#54efcf;font-size:21px}.lineItem{display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid #ffffff30;padding:12px 0}.lineItem button{padding:5px 10px;background:#ffffff18;font-size:14px}#rate{color:#136458}#rate small{display:block}.summary [hidden]{display:none}#lines{margin:18px 0}.quoteGrid select{white-space:normal} @media(max-width:850px){.quoteGrid{grid-template-columns:1fr}}@media(min-width:1001px) and (max-width:1130px){nav{gap:10px;font-size:14px}}.marca{display:block;width:151px;aspect-ratio:2.45;overflow:hidden;position:relative}.marca img{position:absolute;width:121%;left:50%;top:50%;transform:translate(-50%,-50%);mix-blend-mode:lighten}header,footer{background:#06182f}footer .marca{margin-bottom:20px}@media(max-width:760px){.marca{width:clamp(104px,35vw,135px)}}@media(min-width:1001px) and (max-width:1170px){nav{font-size:13px;gap:10px}}</style>
+.cita{border-radius:50px;padding:13px 15px 13px 23px;gap:13px;font-size:17px;background:linear-gradient(110deg,#78fadd,#38e0cc);box-shadow:0 7px 26px #26ebc626}.cita span{border-radius:50%;background:#082445;color:white;width:34px;line-height:34px;font-size:21px}.cita:hover span{transform:translateX(3px)}.cita:focus-visible{outline:3px solid white;outline-offset:5px}@media(max-width:520px){.cita{width:100%}}.quoteGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.quoteGrid>*{min-width:0;padding:clamp(18px,3vw,32px);border-radius:20px;background:white}.quoteGrid .summary{background:#0c2344;color:white}.summary .row{margin:12px 0}.summary small{color:#cee0fc;display:block}.summary .btn,.summary .outline,#addQuote button{width:100%;margin-top:15px}.summary .outline{padding:7px;font-size:14px}.summary .total{border-top:1px solid #ffffff44;padding-top:15px;color:#54efcf;font-size:21px}.lineItem{display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid #ffffff30;padding:12px 0}.lineItem button{padding:5px 10px;background:#ffffff18;font-size:14px}#rate{color:#136458}#rate small{display:block}.summary [hidden]{display:none}#lines{margin:18px 0}.quoteGrid select{white-space:normal} @media(max-width:850px){.quoteGrid{grid-template-columns:1fr}}@media(min-width:1001px) and (max-width:1130px){nav{gap:10px;font-size:14px}}.marca{display:block;width:151px;aspect-ratio:2.45;overflow:hidden;position:relative}.marca img{position:absolute;width:121%;left:50%;top:50%;transform:translate(-50%,-50%);mix-blend-mode:lighten}header,footer{background:#06182f}footer .marca{margin-bottom:20px}@media(max-width:760px){.marca{width:clamp(104px,35vw,135px)}}@media(min-width:1001px) and (max-width:1170px){nav{font-size:13px;gap:10px}}#services article{overflow:hidden;min-width:0}
+.service-photo{position:relative;overflow:hidden;width:calc(100% + 52px);margin:-26px -26px 0;aspect-ratio:1.86;background:#122e4d}
+.service-photo img{position:absolute;max-width:none;width:306%;height:auto;left:50%;top:50%;transform:translate(var(--x),var(--y))}
+#services .ic{position:relative;margin:-24px 0 16px;box-shadow:0 0 0 4px white}
+</style>
 <body id="inicio">
 <header><div class="wrap row between"><a href="#inicio" class="marca"><img src="logo.png" alt="SIA Servicios TIC"></a>
 <nav id="nav"><a href="#servicios">Servicios</a><a href="#cursos">Capacitaciones</a><a href="#planes">Planes</a><a href="#diagnostico">Diagnóstico</a><a href="#perfil">Nosotros</a><a href="#cotizador" style="color:#54efcf">Cotizador</a><a href="#contacto">Contacto</a></nav>
@@ -70,7 +74,7 @@ const $=id=>document.getElementById(id),modal=$('modal'),box=$('body'),nav=$('na
 nav.onclick=()=>{nav.classList.remove('open');document.querySelector('.menu').setAttribute('aria-expanded','false')};
 function show(title,html){$('title').textContent=title;box.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0;modal.querySelector('button').focus()}
 const paths=['M2 3H22V17H2ZM12 17V21M7 21H17','M2 9L12 4L22 9L12 14ZM6 11V17Q12 21 18 17V11M22 9V16','M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM8 12L11 15L16 9','M5 5H19V19H5ZM9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22','M2 8Q12 -1 22 8M5 12Q12 5 19 12M8 16Q12 12 16 16M12 20H12.2','M6 19A5 5 0 0 1 6 9A7 7 0 0 1 20 11Q25 17 19 19ZM12 16V9M9 12L12 9L15 12'];
-function card([name,desc,action,label],i){return '<article><div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg></div><h3>'+name+'</h3><p>'+desc+'</p><button onclick="'+action+'">'+label+' →</button></article>'}
+function card([name,desc,action,label],i){return '<article><div class="service-photo" style="--x:'+(-(i%3+.5)*100/3)+'%;--y:'+(i<2?-19:i===2?-25:-75)+'%"><img src="servicios-sia.jpg" alt="" loading="lazy" decoding="async"></div><div class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg></div><h3>'+name+'</h3><p>'+desc+'</p><button onclick="'+action+'">'+label+' →</button></article>'}
 const services=[
 ['Soporte técnico','Windows lento, errores de programas, impresoras y problemas de correo.','helpDesk()','Describir falla'],
 ['Capacitaciones TIC','Clases prácticas de Excel, inteligencia artificial y herramientas de oficina.',"location.hash='cursos'",'Explorar cursos'],
@@ -139,37 +143,6 @@ const fees={
 fees['Clases por hora'][12][0]='Redes de datos';
 const families=Object.keys(fees),family=$('family'),product=$('product'),qty=$('qty'),basket=new Map();
 const money=n=>String.fromCharCode(36)+n.toLocaleString("es-CO");
-function entry(f,p,q){
-const [name,k,min]=fees[families[f]][p],price=Math.round(k*1000);
-return {name,price,min,q,f,p,sum:price*q,monthly:f===8,unit:['caso(s)','equipo(s)','servicio(s)','servicio(s)','hora(s)','curso(s)','persona(s)','taller(es)','plan(es)'][f]}}
-function optionsFor(el,values){el.replaceChildren(...values.map((v,i)=>new Option(v,i)))}
-optionsFor(family,families);
-function pick(f=0,p=0){
-family.value=f;optionsFor(product,fees[families[f]].map(a=>a[0]));product.value=p;
-qty.min=f===6?6:1;qty.max=f===6?12:f===8?1:99;qty.value=qty.min;qty.readOnly=f===8;showRate()}
-function showRate(){
-const f=+family.value,p=+product.value,a=entry(f,p,1);
-$('unit').textContent=['Casos','Equipos','Servicios','Servicios','Horas','Cursos individuales','Participantes (6 a 12)','Talleres','Plan mensual'][f];
-$('rate').innerHTML='<b>'+(a.min?'Desde ':'')+money(a.price)+'</b> '+['por caso','por equipo','por servicio','por servicio','por hora','por curso','por participante','por taller','al mes'][f]+'<small>'+(
-f===8?['1 equipo · 1 hora','Hasta 4 equipos · 3 horas','Hasta 8 equipos · 6 horas','Hasta 12 equipos · 10 horas y 1 hora de capacitación'][p]+' al mes. Al agregarlo reemplazas el plan anterior.':f===6?'El cálculo corresponde al grupo completo.':f===1?'Si apruebas una reparación, no agregues el diagnóstico por separado.':'')+'</small>'}
-family.onchange=()=>pick(+family.value);product.onchange=showRate;
-function quoteAt(f,p){pick(f,p);location.hash='cotizador';$('cotizador').scrollIntoView();product.focus({preventScroll:true})}
-function summarize(items){let once=0,month=0,minimum=false,lines=[];
-for(const a of items){if(a.monthly)month+=a.sum;else once+=a.sum;if(a.min)minimum=true;
-lines.push(families[a.f]+' · '+a.name+' — '+a.q+' '+a.unit+' × '+money(a.price)+' = '+(a.min?'desde ':'')+money(a.sum))}
-return {once,month,minimum,lines}}
-function renderQuote(){
-const items=[...basket.values()],{once,month,minimum,lines}=summarize(items),prefix=minimum?'Desde ':'';
-$('lines').innerHTML=lines.map((s,i)=>'<div class="lineItem"><span>'+s+'</span><button aria-label="Quitar '+items[i].name+'" data-key="'+[...basket.keys()][i]+'">Quitar</button></div>').join('')||'Agrega un servicio para empezar.';
-$('once').textContent=prefix+money(once);$('month').textContent=money(month);$('total').textContent=prefix+money(once+month);
-$('sendQuote').hidden=$('clearQuote').hidden=!items.length;
-$('sendQuote').href='https://wa.me/573127992702?text='+encodeURIComponent(['Hola SIA, quisiera confirmar esta cotización en COP.',...lines,'Pago único: '+prefix+money(once),'Mensualidad: '+money(month),'Primer mes: '+prefix+money(once+month),'¿Me confirman precio y disponibilidad?'].join('\n'))}
-$('addQuote').onsubmit=e=>{e.preventDefault();let a=entry(+family.value,+product.value,+qty.value),key=a.monthly?'plan':a.f+'-'+a.p;
-let old=basket.get(key);if(old&&!a.monthly){let q=old.q+a.q;if(q>+qty.max){alert('La cantidad acumulada supera el máximo. Quita la línea y agrega la cantidad deseada.');return}a=entry(a.f,a.p,q)}
-basket.set(key,a);renderQuote();if(innerWidth<=850)$('lines').scrollIntoView({block:'center'})};
-$('lines').onclick=e=>{if(e.target.dataset.key){basket.delete(e.target.dataset.key);renderQuote()}};
-$('clearQuote').onclick=()=>{basket.clear();renderQuote()};pick();renderQuote();
-</script></body></html>+n.toLocaleString('es-CO');
 function entry(f,p,q){
 const [name,k,min]=fees[families[f]][p],price=Math.round(k*1000);
 return {name,price,min,q,f,p,sum:price*q,monthly:f===8,unit:['caso(s)','equipo(s)','servicio(s)','servicio(s)','hora(s)','curso(s)','persona(s)','taller(es)','plan(es)'][f]}}
