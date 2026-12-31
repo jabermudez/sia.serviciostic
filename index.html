@@ -22,6 +22,17 @@
 #web article button{color:#54efcf}
 #web .symbol{font:bold 24px monospace;color:#54efcf;margin-bottom:14px}
 @media(max-width:760px){#web .split{grid-template-columns:1fr}}
+
+#web .webPrice{display:block;color:#62efda;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;margin:8px 0}
+#web article h3,.webExtras h3{margin:0}
+#web .webCare{border-top:1px solid #ffffff38;padding-top:16px;margin-bottom:22px;color:#d3e1f5;font-size:15px}
+#web .webCare strong{display:block;color:white;margin-bottom:4px}
+#web article button:first-child{background:#54efcf;color:#082137;padding:10px 16px;border-radius:24px}
+#web article button:hover,.webExtras button:hover{text-decoration:underline}
+.webExtras{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:1px solid #ffffff38;padding-top:26px;margin-top:32px}
+.webExtras button{padding:0;background:transparent;color:#54efcf}
+.webTerms{font-size:14px;margin:26px 0 0}
+@media(max-width:760px){.webExtras{grid-template-columns:1fr}}
 </style>
 <body id="inicio">
 <header><div class="wrap row between"><a href="#inicio" class="marca"><img src="logo.png" alt="SIA Servicios TIC"></a>
@@ -52,11 +63,14 @@
 <path d="M481 17L486 36L505 41L486 46L481 65L476 46L457 41L476 36Z" fill="#72ffda"/></svg></div></div>
 <section id="servicios" class="wrap"><div class="tag">Servicios</div><h2>¿Qué necesitas resolver?</h2><div class="grid" id="services"></div></section>
 <section class="dark" id="web"><div class="wrap">
-<div class="tag">Desarrollo web a medida</div><h2>¿Quieres atraer clientes o gestionar tu negocio?</h2>
-<div class="split">
-<article><span class="symbol" aria-hidden="true">&lt;/&gt;</span><h3>Diseño de páginas web</h3><p>Presenta tus servicios con una página adaptada a celulares, un catálogo o un portafolio. Tus clientes podrán pedir una cita, cotizar o escribirte por WhatsApp.</p><button onclick="webProject(0)">Cotizar mi página web →</button></article>
-<article><span class="symbol" aria-hidden="true">{ }</span><h3>Aplicaciones web a medida</h3><p>Organiza citas, pedidos, inventarios o solicitudes de soporte desde el navegador. Definimos quién puede consultar los datos, registrar cambios y generar informes.</p><button onclick="webProject(1)">Cotizar mi aplicación →</button></article>
-</div><p>El precio depende de las funciones y las integraciones que necesites. Acordamos entregables y plazos, y detallamos los costos de dominio, alojamiento y mantenimiento cuando apliquen.</p>
+<div class="tag">Desarrollo web a medida · Precios en COP</div>
+<h2>Páginas y aplicaciones web</h2>
+<p>Elige una página para recibir consultas, un catálogo para vender por WhatsApp o una aplicación para gestionar tu operación. Todos los paquetes incluyen diseño adaptable a celulares, pruebas y publicación en el alojamiento acordado.</p>
+<div id="webPacks" class="split"></div>
+<div class="webExtras"><div><h3>Alojamiento y dominio</h3><p>Alojamiento opcional para un sitio informativo estático por $49.000 al mes, con HTTPS y copia mensual. El dominio se paga al proveedor según su tarifa anual. La nube para aplicaciones, el correo y las licencias se cotizan aparte.</p><button onclick="quoteAt(11,0)">Cotizar alojamiento →</button></div>
+<div><h3>¿Necesitas algo diferente?</h3><p>Cuéntanos si necesitas pagos en línea, integraciones, migración de datos u otras funciones fuera del paquete.</p>
+<div class="row"><button onclick="webProject(0)">Consultar página web</button><button onclick="webProject(1)">Consultar aplicación</button></div></div></div>
+<p class="webTerms">Los precios y tiempos son estimados. El plazo empieza al aprobar el alcance y recibir los textos, imágenes y accesos necesarios. Te confirmamos el presupuesto por escrito antes de comenzar. El mantenimiento es opcional y las horas no se acumulan.</p>
 </div></section>
 <section class="soft" id="cursos"><div class="wrap"><div class="tag">Capacitaciones TIC</div><h2>Aprende con tareas de la vida real</h2><p>Sesiones virtuales individuales o para equipos. Consulta opciones presenciales en Armenia. Las horas son orientativas y se ajustan a tu nivel.</p><div class="row" id="filters"></div><div class="grid" id="catalog"></div><br><div class="row"><button id="more"></button><button class="link" onclick="quiz(1)">¿Qué curso me conviene? →</button></div></div></section>
 <section class="wrap" id="planes"><div class="tag">Planes y asistencia puntual</div><h2>Elige el acompañamiento que necesitas</h2><p>Pide una sesión puntual o consulta un plan mensual. Acordamos el alcance, los horarios y el valor antes de empezar. Licencias y repuestos se cotizan por separado.</p><div id="plans" class="grid four"></div></section>
@@ -148,6 +162,7 @@ show(skill?'Tu ruta de aprendizaje':'Medidas implementadas','<h3>'+count+' de '+
 function privacy(){show('Privacidad y datos personales','<p>SIA Servicios TIC, Armenia, Quindío, utiliza los datos de contacto y detalles que envíes para atender solicitudes, coordinar citas y preparar cotizaciones.</p><p>Esta página no guarda tus respuestas en una base de datos. Al continuar a WhatsApp, los campos del mensaje se incluyen en el enlace que recibe ese servicio y pueden quedar en el historial. WhatsApp y GitHub Pages aplican sus propias políticas de privacidad.</p><p>Para consultar, corregir o solicitar la eliminación de tu información, comunícate al <a class="link" href="tel:+573127992702">312 799 2702</a>.</p>')}
 
 // Tarifas en miles de pesos. El último campo indica un precio mínimo.
+const webPacks=[["Básico",790,"5 a 7 días hábiles","Una página de presentación con hasta 5 secciones, botón de WhatsApp y una ronda de ajustes.",99,"Revisión de enlaces y hasta 1 hora de ajustes de contenido."],["Profesional",1590,"10 a 15 días hábiles","Hasta 5 páginas, formulario de contacto, títulos para buscadores y dos rondas de ajustes.",159,"Prueba del formulario, revisión de enlaces y hasta 2 horas de cambios."],["Empresarial",2890,"4 a 6 semanas","Hasta 8 páginas, catálogo de hasta 20 productos, filtros y pedidos por WhatsApp. Dos rondas de ajustes.",249,"Revisión del catálogo y formularios, y hasta 3 horas de cambios."],["Aplicación a medida",5900,"6 a 10 semanas","Primera versión de un proceso, como citas o inventario, con acceso de usuarios, dos roles, base de datos y un informe. Dos rondas de ajustes.",490,"Revisión de registros, respaldos y hasta 5 horas de soporte correctivo."]];
 const fees={
 'Soporte remoto':[
 ['Soporte express · hasta 30 min',30],['Soporte técnico · hasta 1 h',50],['Optimización de Windows',55],['Eliminación de malware',65],['Instalación de programas',30],['Instalación de Office',40],['Configuración de correo',35],['Configuración de impresora',35],['Configuración de OneDrive',45],['Errores de Windows',50,1],['Copias de seguridad',60,1],['Asistencia a adultos mayores · 1 h',40]],
@@ -158,29 +173,33 @@ const fees={
 'Curso individual completo':courses.map(([n,h],i)=>[n+' · '+h+' h',[350,400,450,850,1650,350,280,500,280,600,360,750,1600,550,800][i]]),
 'Curso grupal virtual':courses.map(([n,h],i)=>[n+' · '+h+' h',[120,120,120,220,350,100,90,150,90,200,130,220,350,150,200][i]]),
 'Taller empresarial · hasta 10 personas':[['Prevención de fraudes · 2 h',250],['Introducción a la IA · 2 h',280],['Productividad con IA · 4 h',500],['Excel para oficinas · 4 h',450],['Seguridad de la información · 4 h',500],['Microsoft 365 · 4 h',480],['IA aplicada al trabajo · 8 h',900],['Excel empresarial · 10 h',1100],['Mesa de servicio · 12 h',1300]],
-'Plan mensual':plans.map((n,i)=>[n,[39.9,149.9,299.9,549.9][i]])
+'Plan mensual':plans.map((n,i)=>[n,[39.9,149.9,299.9,549.9][i]]),
+'Desarrollo web':webPacks.map(x=>[x[0],x[1],1]),
+'Mantenimiento web mensual':webPacks.map(x=>[x[0],x[4]]),
+'Alojamiento mensual':[['Sitio informativo estático',49]]
 };
 fees['Clases por hora'][12][0]='Redes de datos';
 const families=Object.keys(fees),family=$('family'),product=$('product'),qty=$('qty'),basket=new Map();
 const money=n=>String.fromCharCode(36)+n.toLocaleString("es-CO");
 function entry(f,p,q){
 const [name,k,min]=fees[families[f]][p],price=Math.round(k*1000);
-return {name,price,min,q,f,p,sum:price*q,monthly:f===8,unit:['caso(s)','equipo(s)','servicio(s)','servicio(s)','hora(s)','curso(s)','persona(s)','taller(es)','plan(es)'][f]}}
+return {name,price,min,q,f,p,sum:price*q,monthly:f===8||f===10||f===11,unit:['caso(s)','equipo(s)','servicio(s)','servicio(s)','hora(s)','curso(s)','persona(s)','taller(es)','plan(es)','proyecto','plan','sitio'][f]}}
 function optionsFor(el,values){el.replaceChildren(...values.map((v,i)=>new Option(v,i)))}
+$('webPacks').innerHTML=webPacks.map(([n,c,t,d,m,h],i)=>'<article><h3>'+n+'</h3><strong class="webPrice">Desde '+money(c*1000)+'</strong><span>'+t+'</span><p>'+d+'</p><div class="webCare"><strong>Mantenimiento opcional · '+money(m*1000)+'/mes</strong>'+h+'</div><div class="row"><button onclick="quoteAt(9,'+i+')">Cotizar proyecto →</button><button onclick="quoteAt(10,'+i+')">Cotizar mantenimiento</button></div></article>').join('');
 optionsFor(family,families);
 function pick(f=0,p=0){
 family.value=f;optionsFor(product,fees[families[f]].map(a=>a[0]));product.value=p;
-qty.min=f===6?6:1;qty.max=f===6?12:f===8?1:99;qty.value=qty.min;qty.readOnly=f===8;showRate()}
+qty.min=f===6?6:1;qty.max=f===6?12:f>=8?1:99;qty.value=qty.min;qty.readOnly=f>=8;showRate()}
 function showRate(){
 const f=+family.value,p=+product.value,a=entry(f,p,1);
-$('unit').textContent=['Casos','Equipos','Servicios','Servicios','Horas','Cursos individuales','Participantes (6 a 12)','Talleres','Plan mensual'][f];
-$('rate').innerHTML='<b>'+(a.min?'Desde ':'')+money(a.price)+'</b> '+['por caso','por equipo','por servicio','por servicio','por hora','por curso','por participante','por taller','al mes'][f]+'<small>'+(
-f===8?['1 equipo · 1 hora','Hasta 4 equipos · 3 horas','Hasta 8 equipos · 6 horas','Hasta 12 equipos · 10 horas y 1 hora de capacitación'][p]+' al mes. Al agregarlo reemplazas el plan anterior.':f===6?'El cálculo corresponde al grupo completo.':f===1?'Si apruebas una reparación, no agregues el diagnóstico por separado.':'')+'</small>'}
+$('unit').textContent=['Casos','Equipos','Servicios','Servicios','Horas','Cursos individuales','Participantes (6 a 12)','Talleres','Plan mensual','Proyecto','Mantenimiento mensual','Alojamiento mensual'][f];
+$('rate').innerHTML='<b>'+(a.min?'Desde ':'')+money(a.price)+'</b> '+['por caso','por equipo','por servicio','por servicio','por hora','por curso','por participante','por taller','al mes','por proyecto','al mes','al mes'][f]+'<small>'+(
+f===9?webPacks[p][2]+' · '+webPacks[p][3]+' Reemplaza el proyecto anterior. Mantenimiento, dominio y alojamiento aparte.':f===10?webPacks[p][5]+' Reemplaza el mantenimiento web anterior.':f===11?'Solo para sitios estáticos. Incluye HTTPS y copia mensual. Dominio aparte.':f===8?['1 equipo · 1 hora','Hasta 4 equipos · 3 horas','Hasta 8 equipos · 6 horas','Hasta 12 equipos · 10 horas y 1 hora de capacitación'][p]+' al mes. Al agregarlo reemplazas el plan anterior.':f===6?'El cálculo corresponde al grupo completo.':f===1?'Si apruebas una reparación, no agregues el diagnóstico por separado.':'')+'</small>'}
 family.onchange=()=>pick(+family.value);product.onchange=showRate;
 function quoteAt(f,p){pick(f,p);location.hash='cotizador';$('cotizador').scrollIntoView();product.focus({preventScroll:true})}
 function summarize(items){let once=0,month=0,minimum=false,lines=[];
 for(const a of items){if(a.monthly)month+=a.sum;else once+=a.sum;if(a.min)minimum=true;
-lines.push(families[a.f]+' · '+a.name+' — '+a.q+' '+a.unit+' × '+money(a.price)+' = '+(a.min?'desde ':'')+money(a.sum))}
+lines.push(families[a.f]+' · '+a.name+(a.monthly?' (mensual)':'')+' — '+(a.q===1?'':a.q+' '+a.unit+' × '+money(a.price)+' = ')+(a.min?'desde ':'')+money(a.sum))}
 return {once,month,minimum,lines}}
 function renderQuote(){
 const items=[...basket.values()],{once,month,minimum,lines}=summarize(items),prefix=minimum?'Desde ':'';
@@ -188,8 +207,10 @@ $('lines').innerHTML=lines.map((s,i)=>'<div class="lineItem"><span>'+s+'</span><
 $('once').textContent=prefix+money(once);$('month').textContent=money(month);$('total').textContent=prefix+money(once+month);
 $('sendQuote').hidden=$('clearQuote').hidden=!items.length;
 $('sendQuote').href='https://wa.me/573127992702?text='+encodeURIComponent(['Hola SIA, quisiera confirmar esta cotización en COP.',...lines,'Pago único: '+prefix+money(once),'Mensualidad: '+money(month),'Primer mes: '+prefix+money(once+month),'¿Me confirman precio y disponibilidad?'].join('\n'))}
-$('addQuote').onsubmit=e=>{e.preventDefault();let a=entry(+family.value,+product.value,+qty.value),key=a.monthly?'plan':a.f+'-'+a.p;
-let old=basket.get(key);if(old&&!a.monthly){let q=old.q+a.q;if(q>+qty.max){alert('La cantidad acumulada supera el máximo. Quita la línea y agrega la cantidad deseada.');return}a=entry(a.f,a.p,q)}
+$('addQuote').onsubmit=e=>{e.preventDefault();let a=entry(+family.value,+product.value,+qty.value),key=a.f>=9?'web'+a.f:a.monthly?'plan':a.f+'-'+a.p;
+if((a.f===9&&a.p===3&&basket.has('web11'))||(a.f===11&&basket.get('web9')?.p===3)){alert('Las aplicaciones requieren alojamiento a medida. Retira el alojamiento estático o cotiza el otro sitio por separado.');return}
+if((a.f===9||a.f===10)&&basket.has('web'+(19-a.f))&&basket.get('web'+(19-a.f)).p!==a.p){if(!confirm('El proyecto y el mantenimiento tienen paquetes distintos. ¿Quitar la selección anterior y continuar?'))return;basket.delete('web'+(19-a.f))}
+let old=basket.get(key);if(old&&!a.monthly&&a.f!==9){let q=old.q+a.q;if(q>+qty.max){alert('La cantidad acumulada supera el máximo. Quita la línea y agrega la cantidad deseada.');return}a=entry(a.f,a.p,q)}
 basket.set(key,a);renderQuote();if(innerWidth<=850)$('lines').scrollIntoView({block:'center'})};
 $('lines').onclick=e=>{if(e.target.dataset.key){basket.delete(e.target.dataset.key);renderQuote()}};
 $('clearQuote').onclick=()=>{basket.clear();renderQuote()};pick();renderQuote();
